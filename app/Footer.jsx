@@ -1,0 +1,18 @@
+'use client'
+import Image from 'next/image'
+import {motion,useReducedMotion} from 'motion/react'
+export default function Footer(){
+ const reduced=useReducedMotion()
+ return <footer className="site-footer" id="contact">
+ <motion.div className="footer-callout" initial={{opacity:0,y:reduced?0:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.7}}>
+ <div><div className="footer-kicker">START A CONVERSATION</div><h2>Ready to <em>connect?</em></h2><p>Explore coaching, workshops and corporate learning with Thruptha.</p></div>
+ <a className="footer-cta" href="#booking">Book a discovery call <span>↗</span></a>
+ </motion.div>
+ <div className="footer-main">
+ <div className="footer-brand"><a href="#top"><Image src="/brand.png" alt="Inspiring Happiness by Thruptha" width={190} height={96}/></a><p>Emotional intelligence coaching, image management and professional development.</p></div>
+ <div className="footer-links"><h3>Explore</h3><a href="#about">About Thruptha</a><a href="#expertise">Our expertise</a><a href="#program">Programs</a><a href="#resources">Hall of Fame</a><a href="#press">Media</a></div>
+ <div className="footer-links"><h3>Get in touch</h3><a href="mailto:support@thruptha.com">support@thruptha.com</a><a href="mailto:teaminspiringhappiness@gmail.com">teaminspiringhappiness@gmail.com</a><a href="tel:+919900182509">+91 99001 82509</a></div>
+ </div>
+ <div className="footer-bottom"><span>© Thruptha. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+ </footer>
+}

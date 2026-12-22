@@ -3,6 +3,7 @@ import {useState} from 'react'
 import Image from 'next/image'
 import Resources from './Resources'
 import ProgramDetails from './ProgramDetails'
+import Footer from './Footer'
 import {motion,useReducedMotion,useScroll} from 'motion/react'
 const pillars=[
  ['01','Image & Executive Presence','Personal branding, wardrobe and colour-cluster techniques, professional image, and business and international etiquette.','◈'],
@@ -52,8 +53,7 @@ export default function Home(){
  <motion.section {...reveal} className="clients section"><div className="eyebrow">04 / CLIENTS</div><h2>Trusted for emotional <em>intelligence training.</em></h2><div className="logo-marquee" aria-label="Client companies"><div className="logo-track">{[0,1].map(copy=><div key={copy} className="logo-group" aria-hidden={copy===1}>{[
  ['Arabian Industries','arabian.png'],['Godrej','Godrej_Logo.svg'],['Glenmark','glenmark.png'],['Larsen & Toubro','Larsen-&-Toubro-Logo.svg'],['Crompton Greaves','Crompton_Greaves_Logo.svg'],['Malabar','malabar.png'],['LG','LG_Electronics_Logo_(modern).svg'],['DNV','DNV_GL_logo.svg'],['Toshiba','Toshiba_logo.svg'],['Burns & McDonnell','burns.png'],['ONGC','ONGC_Logo.svg']
  ].map(([name,file])=><div className="logo-tile" key={name}><img src={'/logos/'+file} alt={copy===0?name:''} loading="lazy"/></div>)}</div>)}</div></div></motion.section>
- <ProgramDetails/><Resources/><motion.section {...reveal} className="contact section" id="contact"><div className="eyebrow">START A CONVERSATION</div><h2>Let’s build your <em>presence.</em></h2><p>Book a 30-minute discovery call for coaching or corporate workshops.</p><a className="btn" href="mailto:support@thruptha.com?subject=Discovery%20call%20enquiry">Email to book a call ↗</a></motion.section>
- </main><footer><a className="brand" href="#top"><Image src="/brand.png" alt="Inspiring Happiness by Thruptha" width={150} height={76} className="brand-logo"/></a><span>© Thruptha</span><a href="#top">Back to top ↑</a></footer></>
+ <ProgramDetails/><Resources/></main><Footer/></>
 }
 
 
