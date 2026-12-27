@@ -16,38 +16,45 @@
 //  <p className="image-note">Publication names appear in the supplied reference. Contact us for article links.</p></section><Booking/></>
 // }
 'use client'
+import { useRef } from 'react'
 import Image from 'next/image'
 import Booking from './Booking'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
 export default function Resources() {
   const reduced = useReducedMotion()
+  const certRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: certRef, offset: ['start end', 'end start'] })
+  const certY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [26, -26])
+
   const reveal = {
-    initial: { opacity: 0, y: reduced ? 0 : 24 },
+    initial: reduced ? false : { opacity: 0, y: 24 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.15 },
-    transition: { duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
   }
 
   return (
     <>
-      <section className="resources section" id="resources">
+      <section className="resources section section-white" id="resources">
         <motion.div {...reveal}>
           <div className="eyebrow"><i /> CREDENTIALS</div>
           <h2>Training <em>credentials.</em></h2>
         </motion.div>
 
-        <motion.div className="certificate-feature" {...reveal}>
-          <Image
-            src="/certificate.jpg"
-            alt="Certificate of completion for Thruptha MP, Certified Emotional Intelligence Trainer and Coach"
-            width={1230}
-            height={885}
-          />
+        <motion.div className="certificate-feature" ref={certRef} {...reveal}>
+          <motion.div style={{ y: certY }}>
+            <Image
+              src="/certificate.jpg"
+              alt="Certificate of completion for Thruptha MP, Certified Emotional Intelligence Trainer and Coach"
+              width={1230}
+              height={885}
+            />
+          </motion.div>
           <div>
-            <div className="eyebrow"><i /> CERTIFIED</div>
+            <div className="eyebrow"><i /> CREDENTIALS</div>
             <h3>Certified Emotional Intelligence Trainer and Coach</h3>
-            <p>Certificate of completion awarded to Thruptha MP.</p>
+            <p style={{ marginTop: 12, marginBottom: 18 }}>Certificate of completion awarded to Thruptha MP.</p>
             <a href="/certificate.jpg" target="_blank" rel="noreferrer" className="text-action">View certificate ↗</a>
           </div>
         </motion.div>
@@ -61,10 +68,11 @@ export default function Resources() {
             <motion.a
               key={title}
               href={'mailto:support@thruptha.com?subject=' + encodeURIComponent(title + ' enquiry')}
-              initial={reduced ? false : { opacity: 0, y: 18 }}
+              initial={reduced ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={reduced ? {} : { y: -6 }}
             >
               <strong>{title}</strong>
               <span>{desc}</span>
@@ -74,31 +82,31 @@ export default function Resources() {
         </div>
       </section>
 
-      <section className="session-section section" id="sessions">
+      <section className="session-section section section-canvas" id="sessions">
         <motion.div {...reveal}>
           <div className="eyebrow"><i /> 06 / SESSION PHOTOGRAPHY</div>
           <h2>Learning <em>in practice.</em></h2>
-          <p className="resource-intro">A visual record of workshops, coaching and corporate learning sessions. Request the session archive for approved high-resolution photographs.</p>
+          <p className="resource-intro" style={{ marginTop: 12, maxWidth: 640 }}>A visual record of workshops, coaching and corporate learning sessions. Request the session archive for approved high-resolution photographs.</p>
         </motion.div>
 
         <motion.div className="session-strip" {...reveal}>
-          <div>
-            <Image src="/team.jpg" alt="Illustrative facilitated workshop" fill sizes="(max-width: 900px) 100vw, 65vw" />
+          <motion.div whileHover={reduced ? {} : { scale: 1.015 }} transition={{ duration: 0.35 }}>
+            <Image src="/team.jpg" alt="Illustrative facilitated workshop" fill sizes="(max-width: 820px) 100vw, 65vw" />
             <span>Team workshops</span>
-          </div>
-          <div>
-            <Image src="/workshop.jpg" alt="Illustrative collaborative session" fill sizes="(max-width: 900px) 100vw, 35vw" />
+          </motion.div>
+          <motion.div whileHover={reduced ? {} : { scale: 1.015 }} transition={{ duration: 0.35 }}>
+            <Image src="/workshop.jpg" alt="Illustrative collaborative session" fill sizes="(max-width: 820px) 100vw, 35vw" />
             <span>Collaborative learning</span>
-          </div>
+          </motion.div>
         </motion.div>
         <p className="image-note">Illustrative workshop imagery. Contact us for the session archive.</p>
       </section>
 
-      <section className="press section" id="press">
+      <section className="press section section-white" id="press">
         <motion.div {...reveal}>
           <div className="eyebrow"><i /> MEDIA & REACH</div>
           <h2>In the <em>media.</em></h2>
-          <p className="resource-intro">Media and publication enquiries for coverage, interviews and PR collaborations.</p>
+          <p className="resource-intro" style={{ marginTop: 12, maxWidth: 640 }}>Media and publication enquiries for coverage, interviews and PR collaborations.</p>
         </motion.div>
 
         <motion.div className="press-marquee" {...reveal}>
@@ -122,8 +130,8 @@ export default function Resources() {
                     tabIndex={copy === 1 ? -1 : 0}
                     title={name}
                     aria-label={'Visit ' + name}
-                    whileHover={reduced ? {} : { y: -6, scale: 1.06 }}
-                    whileTap={reduced ? {} : { scale: 0.96 }}
+                    whileHover={reduced ? {} : { y: -6, scale: 1.07 }}
+                    whileTap={reduced ? {} : { scale: 0.95 }}
                   >
                     <span className="press-icon-inner">
                       <Image src={'/media-icons/' + icon + '.png'} alt="" width={64} height={64} />

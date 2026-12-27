@@ -46,7 +46,11 @@ const shapes = {
 }
 
 export function ServiceIcon({ type }) {
-  return <svg className="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[type]}</svg>
+  return (
+    <svg className="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {shapes[type]}
+    </svg>
+  )
 }
 
 const services = [
@@ -64,26 +68,55 @@ export default function Services() {
 
   return (
     <section className="section section-canvas" id="services">
-      <div className="eyebrow"><i /> SERVICES OFFERED</div>
-      <h2>Find your <em>focus.</em></h2>
+      <motion.div
+        initial={reduced ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="eyebrow"><i /> SERVICES OFFERED</div>
+        <h2>Find your <em>focus.</em></h2>
+      </motion.div>
 
       <div className="service-explorer">
         <div className="service-menu" aria-label="Explore services">
           {services.map(([key, name], i) => (
-            <button key={key} onClick={() => setActive(i)} aria-pressed={active === i}>
+            <motion.button
+              key={key}
+              onClick={() => setActive(i)}
+              aria-pressed={active === i}
+              initial={reduced ? false : { opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={reduced ? {} : { x: 4 }}
+            >
               {active === i && <motion.span layoutId="servicePill" className="service-pill" transition={{ type: 'spring', stiffness: 360, damping: 32 }} />}
               <span className="service-num">0{i + 1}</span>
               <span>{name}</span>
               <b aria-hidden="true">↗</b>
-            </button>
+            </motion.button>
           ))}
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div className="service-detail" key={icon} initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3 }}>
+          <motion.div
+            className="service-detail"
+            key={icon}
+            initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -14, scale: 0.98 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="detail-art">
-              <div className="orbit" /><div className="orbit orbit-two" />
-              <motion.div className="detail-icon" initial={reduced ? false : { scale: 0.78, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
+              <div className="orbit" />
+              <div className="orbit orbit-two" />
+              <motion.div
+                className="detail-icon"
+                initial={reduced ? false : { scale: 0.75, rotate: -12 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 230, damping: 16 }}
+              >
                 <ServiceIcon type={icon} />
               </motion.div>
             </div>
